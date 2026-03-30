@@ -12,7 +12,7 @@ const DESIGN = {
         GOOGLE_YELLOW: { rgbColor: { red: 0.9843, green: 0.7373, blue: 0.0196 } },
         GOOGLE_GREEN: { rgbColor: { red: 0.2039, green: 0.6588, blue: 0.3255 } },
     },
-    FONT: 'Inter',
+    FONT: 'Google Sans',
     PAGE_SIZE: { width: { magnitude: 720, unit: 'PT' }, height: { magnitude: 405, unit: 'PT' } } // 16:9
 };
 
@@ -73,8 +73,8 @@ function createTitleSlide(slideId, title, subtitle) {
         {
             updateTextStyle: {
                 objectId: titleId,
-                style: { fontSize: { magnitude: 36, unit: 'PT' }, foregroundColor: { opaqueColor: DESIGN.COLOR.TEXT }, bold: true },
-                fields: 'fontSize,foregroundColor,bold'
+                style: { fontSize: { magnitude: 36, unit: 'PT' }, foregroundColor: { opaqueColor: DESIGN.COLOR.TEXT }, bold: true, fontFamily: DESIGN.FONT },
+                fields: 'fontSize,foregroundColor,bold,fontFamily'
             }
         },
         {
@@ -107,8 +107,8 @@ function createTitleSlide(slideId, title, subtitle) {
         {
             updateTextStyle: {
                 objectId: subtitleId,
-                style: { fontSize: { magnitude: 18, unit: 'PT' }, foregroundColor: { opaqueColor: DESIGN.COLOR.SECONDARY } },
-                fields: 'fontSize,foregroundColor'
+                style: { fontSize: { magnitude: 18, unit: 'PT' }, foregroundColor: { opaqueColor: DESIGN.COLOR.SECONDARY }, fontFamily: DESIGN.FONT },
+                fields: 'fontSize,foregroundColor,fontFamily'
             }
         },
         {
@@ -195,8 +195,8 @@ function createRichSingleSlide(slideId, title, description, useCases, imageUrl, 
         {
             updateTextStyle: {
                 objectId: brandingTopId,
-                style: { fontSize: { magnitude: 8, unit: 'PT' }, foregroundColor: { opaqueColor: DESIGN.COLOR.SECONDARY } },
-                fields: 'fontSize,foregroundColor'
+                style: { fontSize: { magnitude: 8, unit: 'PT' }, foregroundColor: { opaqueColor: DESIGN.COLOR.SECONDARY }, fontFamily: DESIGN.FONT },
+                fields: 'fontSize,foregroundColor,fontFamily'
             }
         },
         {
@@ -229,8 +229,8 @@ function createRichSingleSlide(slideId, title, description, useCases, imageUrl, 
         {
             updateTextStyle: {
                 objectId: titleId,
-                style: { fontSize: { magnitude: 28, unit: 'PT' }, bold: true, foregroundColor: { opaqueColor: DESIGN.COLOR.TEXT } },
-                fields: 'fontSize,bold,foregroundColor'
+                style: { fontSize: { magnitude: 28, unit: 'PT' }, bold: true, foregroundColor: { opaqueColor: DESIGN.COLOR.TEXT }, fontFamily: DESIGN.FONT },
+                fields: 'fontSize,bold,foregroundColor,fontFamily'
             }
         },
         {
@@ -263,8 +263,8 @@ function createRichSingleSlide(slideId, title, description, useCases, imageUrl, 
         }, { insertText: { objectId: descId, text: description } }, {
             updateTextStyle: {
                 objectId: descId,
-                style: { fontSize: { magnitude: 14, unit: 'PT' }, foregroundColor: { opaqueColor: DESIGN.COLOR.SECONDARY } },
-                fields: 'fontSize,foregroundColor'
+                style: { fontSize: { magnitude: 14, unit: 'PT' }, foregroundColor: { opaqueColor: DESIGN.COLOR.SECONDARY }, fontFamily: DESIGN.FONT },
+                fields: 'fontSize,foregroundColor,fontFamily'
             }
         }, {
             updateShapeProperties: {
@@ -288,8 +288,8 @@ function createRichSingleSlide(slideId, title, description, useCases, imageUrl, 
         }, { insertText: { objectId: ucHeaderId, text: "ユースケース:" } }, {
             updateTextStyle: {
                 objectId: ucHeaderId,
-                style: { fontSize: { magnitude: 16, unit: 'PT' }, bold: true },
-                fields: 'fontSize,bold'
+                style: { fontSize: { magnitude: 16, unit: 'PT' }, bold: true, fontFamily: DESIGN.FONT },
+                fields: 'fontSize,bold,fontFamily'
             }
         }, {
             updateShapeProperties: {
@@ -312,8 +312,8 @@ function createRichSingleSlide(slideId, title, description, useCases, imageUrl, 
         }, { insertText: { objectId: ucId, text: useCases.join('\n') } }, {
             updateTextStyle: {
                 objectId: ucId,
-                style: { fontSize: { magnitude: 12, unit: 'PT' } },
-                fields: 'fontSize'
+                style: { fontSize: { magnitude: 12, unit: 'PT' }, fontFamily: DESIGN.FONT },
+                fields: 'fontSize,fontFamily'
             }
         }, {
             createParagraphBullets: {
@@ -362,8 +362,8 @@ function createRichSingleSlide(slideId, title, description, useCases, imageUrl, 
         }, { insertText: { objectId: descId, text: description } }, {
             updateTextStyle: {
                 objectId: descId,
-                style: { fontSize: { magnitude: 16, unit: 'PT' }, foregroundColor: { opaqueColor: DESIGN.COLOR.SECONDARY } },
-                fields: 'fontSize,foregroundColor'
+                style: { fontSize: { magnitude: 16, unit: 'PT' }, foregroundColor: { opaqueColor: DESIGN.COLOR.SECONDARY }, fontFamily: DESIGN.FONT },
+                fields: 'fontSize,foregroundColor,fontFamily'
             }
         }, {
             updateShapeProperties: {
@@ -387,8 +387,8 @@ function createRichSingleSlide(slideId, title, description, useCases, imageUrl, 
         }, { insertText: { objectId: ucHeaderId, text: "ユースケース:" } }, {
             updateTextStyle: {
                 objectId: ucHeaderId,
-                style: { fontSize: { magnitude: 18, unit: 'PT' }, bold: true },
-                fields: 'fontSize,bold'
+                style: { fontSize: { magnitude: 18, unit: 'PT' }, bold: true, fontFamily: DESIGN.FONT },
+                fields: 'fontSize,bold,fontFamily'
             }
         }, {
             updateShapeProperties: {
@@ -411,8 +411,8 @@ function createRichSingleSlide(slideId, title, description, useCases, imageUrl, 
         }, { insertText: { objectId: ucId, text: useCases.join('\n') } }, {
             updateTextStyle: {
                 objectId: ucId,
-                style: { fontSize: { magnitude: 14, unit: 'PT' } },
-                fields: 'fontSize'
+                style: { fontSize: { magnitude: 14, unit: 'PT' }, fontFamily: DESIGN.FONT },
+                fields: 'fontSize,fontFamily'
             }
         }, {
             createParagraphBullets: {
@@ -473,8 +473,8 @@ function createRichSingleSlide(slideId, title, description, useCases, imageUrl, 
     }, { insertText: { objectId: brandingBottomId, text: 'Google Workspace' } }, {
         updateTextStyle: {
             objectId: brandingBottomId,
-            style: { fontSize: { magnitude: 11, unit: 'PT' }, foregroundColor: { opaqueColor: DESIGN.COLOR.SECONDARY } },
-            fields: 'fontSize,foregroundColor'
+            style: { fontSize: { magnitude: 11, unit: 'PT' }, foregroundColor: { opaqueColor: DESIGN.COLOR.SECONDARY }, fontFamily: DESIGN.FONT },
+            fields: 'fontSize,foregroundColor,fontFamily'
         }
     }, {
         updateShapeProperties: {
@@ -506,9 +506,10 @@ function createRichSingleSlide(slideId, title, description, useCases, imageUrl, 
                     fontSize: { magnitude: 7, unit: 'PT' },
                     foregroundColor: { opaqueColor: DESIGN.COLOR.SECONDARY },
                     underline: true,
-                    link: { url: secureLink }
+                    link: { url: secureLink },
+                    fontFamily: DESIGN.FONT
                 },
-                fields: 'fontSize,foregroundColor,underline,link'
+                fields: 'fontSize,foregroundColor,underline,link,fontFamily'
             }
         }, {
             updateParagraphStyle: {
@@ -591,8 +592,8 @@ function createBulletSlide(slideId, title, points) {
         {
             updateTextStyle: {
                 objectId: titleId,
-                style: { fontSize: { magnitude: 24, unit: 'PT' }, bold: true, foregroundColor: { opaqueColor: DESIGN.COLOR.TEXT } },
-                fields: 'fontSize,bold,foregroundColor'
+                style: { fontSize: { magnitude: 24, unit: 'PT' }, bold: true, foregroundColor: { opaqueColor: DESIGN.COLOR.TEXT }, fontFamily: DESIGN.FONT },
+                fields: 'fontSize,bold,foregroundColor,fontFamily'
             }
         },
         {
@@ -617,8 +618,8 @@ function createBulletSlide(slideId, title, points) {
         {
             updateTextStyle: {
                 objectId: bodyId,
-                style: { fontSize: { magnitude: 18, unit: 'PT' } },
-                fields: 'fontSize'
+                style: { fontSize: { magnitude: 18, unit: 'PT' }, fontFamily: DESIGN.FONT },
+                fields: 'fontSize,fontFamily'
             }
         },
         {

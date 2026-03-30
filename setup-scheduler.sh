@@ -9,13 +9,14 @@ SERVICE_ACCOUNT="gslidegen@${PROJECT_ID}.iam.gserviceaccount.com"
 
 echo "Configuring Cloud Scheduler for ${SERVICE_NAME}..."
 
-# 1. Get the Service URL
-SERVICE_URL=$(gcloud run services describe ${SERVICE_NAME} --region ${REGION} --format='value(status.url)')
+# 1. Get the Service URL (ensure we get the latest active one)
+SERVICE_URL=$(gcloud run services describe ${SERVICE_NAME} --region ${REGION} --format='value(status.url)' 2>/dev/null)
 
 if [ -z "${SERVICE_URL}" ]; then
   echo "Error: Could not find service URL for ${SERVICE_NAME} in ${REGION}."
   exit 1
 fi
+SERVICE_URL=$(echo ${SERVICE_URL} | sed 's:/*$::')
 echo "Service URL: ${SERVICE_URL}"
 
 # 2. Ensure the Service Account has Run Invoker permissions

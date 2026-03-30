@@ -13,6 +13,11 @@ TAG="latest"
 # full image path for Artifact Registry
 IMAGE_URL="${REGION}-docker.pkg.dev/${PROJECT_ID}/slidegen/${IMAGE_NAME}:${TAG}"
 
+# Load additional env from .env if it exists
+if [ -f .env ]; then
+  DRIVE_PARENT_ID=$(grep DRIVE_PARENT_ID .env | cut -d '=' -f2 | tr -d '"' | tr -d "'")
+fi
+
 echo "Starting deployment for ${SERVICE_NAME}..."
 
 # 1. Authenticate Docker to Artifact Registry
